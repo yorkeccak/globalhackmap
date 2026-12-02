@@ -105,15 +105,15 @@ function load(relative) {
     compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true, target: ts.ScriptTarget.ES2022 },
     fileName: path,
   }).outputText;
-  const module = { exports: {} };
+  const cjs = { exports: {} };
   const localRequire = (id) => {
     if (id in mocks) return { __esModule: true, ...mocks[id] };
     if (id.startsWith("@/")) return load(`src/${id.slice(2)}.ts`);
     return require(id);
   };
-  new Function("require", "module", "exports", code)(localRequire, module, module.exports);
-  modules.set(path, module.exports);
-  return module.exports;
+  new Function("require", "module", "exports", code)(localRequire, cjs, cjs.exports);
+  modules.set(path, cjs.exports);
+  return cjs.exports;
 }
 
 const { Story } = load("src/components/hud/story.tsx");

@@ -34,3 +34,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Never revalidate the `snapshot` tag: every page that reads the snapshot carries it, so it would expire the whole site.
 - Degraded inputs must choose `cacheLife("minutes")`: a snapshot with `snapshotDegraded` true, a failed CISA, CVE.org or FIRST lookup, a valid CVE ID with no record yet (both clear `loadCve`'s `complete`), or any `Fetched` failure. A long lifetime is only for a result built from healthy inputs.
 - Server components outside the live map must not read the snapshot in shared chrome (site bar, page shell, footer): it would tie every page to the snapshot's refresh. The site-bar ticker loads `/ticker.json` in the browser.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
