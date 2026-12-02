@@ -35,18 +35,13 @@ const UNLOCKS = [
   "Free credits to start, on your own Valyu account",
 ];
 
-/** The sign-in prompt, mounted once for the whole site. Features that need an account open it through useAccess. */
-export function SignInPrompt() {
+/** The sign-in dialog, loaded by `SignInPrompt` once the page has hydrated. */
+export function SignInDialog() {
   const prompt = useAccess((s) => s.prompt);
   const reason = useAccess((s) => s.reason);
   const closePrompt = useAccess((s) => s.closePrompt);
   const user = useAuth((s) => s.user);
   const [leaving, setLeaving] = useState(false);
-
-  // The free allowance lives in localStorage; load it after hydration so server and client HTML agree.
-  useEffect(() => {
-    void useAccess.persist.rehydrate();
-  }, []);
 
   // Back can restore the entire document from the browser cache, including pending UI state.
   useEffect(() => {
