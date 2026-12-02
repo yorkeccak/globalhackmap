@@ -61,6 +61,8 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1", "localhost"],
   poweredByHeader: false,
   turbopack: {
+    // Pin the root so a lockfile in a parent directory cannot change how modules resolve.
+    root: __dirname,
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],
@@ -72,6 +74,9 @@ const nextConfig: NextConfig = {
     // One build worker: collecting page data and prerendering share a single in-process snapshot and
     // explainer cache, instead of each worker rebuilding the pipeline and bursting Valyu's rate limits.
     cpus: 1,
+    // A build cache restored into a fresh checkout can serve a stale compiled stylesheet, so a CSS change
+    // ships a deploy late. Builds compile from scratch instead; the dev cache is unaffected.
+    turbopackFileSystemCacheForBuild: false,
     staticGenerationMinPagesPerWorker: 1000,
     staticGenerationMaxConcurrency: 4,
     staticGenerationRetryCount: 1,
