@@ -48,6 +48,25 @@ Look for their SDKs and packages, API keys and tokens, OAuth apps, webhooks, SSO
 }
 
 /**
+ * Local post-quantum cryptography readiness audit and migration plan.
+ * Runs locally without uploading code, and never modifies files until the developer confirms.
+ */
+export function pqcMigrationPrompt(): string {
+  return `Audit this repository and its infrastructure configs for post-quantum cryptography (PQC) migration readiness. Work locally, do not upload any code, and do not modify files until I confirm.
+
+1. Build a Cryptographic Bill of Materials (CBOM): scan application code, dependencies, Dockerfiles, IaC (Terraform, Kubernetes, Helm), reverse proxies (Nginx, Envoy, Caddy, Cloudflare), TLS configs, SSH/JWT/OAuth/SAML signing, KMS/HSM settings, and firmware or release signing pipelines for quantum-vulnerable public-key algorithms (RSA, ECDSA, ECDH, EdDSA, classic Diffie-Hellman), especially 256-bit elliptic curves (P-256, X25519, Ed25519). Clearly separate symmetric encryption (AES-256) and strong hashes (SHA-384/512) as quantum-safe so we do not waste effort replacing them.
+2. Rank every finding by urgency:
+   - Highest priority: long-lived confidential traffic or data at risk of Harvest Now, Decrypt Later (TLS termination, VPNs, encrypted backups, key exchange) and hard-to-rotate firmware or hardware roots of trust (NSA CNSA 2.0 prefers stateful hash-based LMS/XMSS; NIST FIPS 205 provides stateless SLH-DSA).
+   - Next priority: TLS certificates, API/JWT/SSH authentication, and code signing against NIST IR 8547 (RSA and ECC deprecated after 2030, disallowed after 2035) and NSA CNSA 2.0 (mandatory for new National Security System acquisitions on January 1, 2027).
+3. Check hybrid PQC and runtime readiness: inspect OpenSSL (3.5+), Go (1.24+), Node.js, Rust (rustls/aws-lc-rs), proxies, and cloud SDK versions for hybrid X25519MLKEM768 (RFC 10024 / NIST FIPS 203) key exchange and ML-DSA (FIPS 204) support. Flag fixed-size buffers, database columns, or legacy middleboxes that could reject larger post-quantum key shares (1,216 bytes for X25519MLKEM768 client shares) or signatures.
+4. Deliver two concrete artifacts:
+   - A prioritized CBOM table (file path, primitive, usage, HNDL/deadline risk, recommended replacement).
+   - A step-by-step, crypto-agile migration plan with proposed config and code diffs to enable hybrid TLS immediately and isolate algorithm choices behind swappable interfaces so primitives can be rotated without a rewrite.
+
+Wait for my confirmation before changing any code or running anything that costs money.`;
+}
+
+/**
  * Coding agents that work in the visitor's repository. Each link only pre-fills the prompt: Claude Code,
  * Codex and Cursor all wait for the visitor to send it. Claude Code on the web covers people without the app.
  */

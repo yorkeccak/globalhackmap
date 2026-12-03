@@ -236,15 +236,15 @@
 
 /* The bottom edge belongs to the panels; the wordmark and credits sit top-left, clear of every panel. */
 .mapboxgl-map .mapboxgl-ctrl-top-left {
-  /* Below the site bar and the ticker row it wraps to on phones (104px together). */
-  top: 112px;
+  /* Follows the measured height of the top bar (and optional advisory strip) via --map-top. */
+  top: var(--map-top, 112px);
   display: flex;
   align-items: center;
 }
 
 @media (min-width: 768px) {
   .mapboxgl-map .mapboxgl-ctrl-top-left {
-    top: 66px;
+    top: calc(var(--map-top, 76px) - 10px);
     left: 444px;
   }
 }

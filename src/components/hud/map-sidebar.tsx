@@ -61,7 +61,7 @@ export function MapSidebar({
         aria-expanded={open}
         onClick={() => onOpenChange(true)}
         className={cn(
-          "glass-pill press pointer-events-auto absolute right-4 top-[124px] z-20 flex h-10 items-center gap-2 rounded-full px-3.5 text-[12.5px] text-ink-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink md:left-4 md:right-auto md:top-[76px]",
+          "glass-pill press pointer-events-auto absolute right-4 top-[var(--map-top)] z-20 flex h-10 items-center gap-2 rounded-full px-3.5 text-[12.5px] text-ink-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink md:left-4 md:right-auto",
           (open || cinema) && "hidden",
         )}
       >
