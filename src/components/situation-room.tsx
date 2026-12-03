@@ -14,6 +14,7 @@ import type { OmniboxHandle } from "@/components/hud/omnibox";
 import { CveTicker } from "@/components/hud/cve-ticker";
 import { PATCH_DOCK_MIN_WIDTH, PatchStrip } from "@/components/hud/patch-strip";
 import { Story } from "@/components/hud/story";
+import { PqcBanner } from "@/components/hud/pqc-banner";
 import { TopBar } from "@/components/hud/top-bar";
 import { AsciiAtlas } from "@/components/map/ascii-atlas";
 import { DataTags } from "@/components/map/data-tags";
@@ -316,6 +317,7 @@ export function SituationRoom({ snapshot }: { snapshot: Snapshot }) {
 
       <div className={cn("pointer-events-none transition-opacity duration-500", cinema && "opacity-0")}>
         <div ref={topBar} className="absolute inset-x-0 top-0 z-30">
+          <PqcBanner />
           <TopBar ticker={<CveTicker items={snapshot.fresh} generatedAt={snapshot.generatedAt} onSelect={selectCve} />} />
         </div>
 

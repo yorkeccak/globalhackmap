@@ -77,7 +77,7 @@ async function writeClipboard(text: string): Promise<boolean> {
  * Slim, dismissible site-wide advisory strip for post-quantum cryptography migration.
  * Gives engineers a one-click local audit prompt and an inline preview so nothing is copied blind.
  */
-export function PqcBanner() {
+export function PqcBanner({ inner = "" }: { inner?: string }) {
   const dismissed = useSyncExternalStore(subscribeDismissed, getDismissedSnapshot, getServerDismissedSnapshot);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -133,24 +133,30 @@ export function PqcBanner() {
   };
 
   return (
-    <div role="region" aria-label="Post-quantum cryptography migration advisory" className="pointer-events-auto border-b border-white/[0.07] bg-surface">
-      <div className="pb-2 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-[max(0.5rem,env(safe-area-inset-top))] sm:pl-[max(1.25rem,env(safe-area-inset-left))] sm:pr-[max(1.25rem,env(safe-area-inset-right))]">
-        <div className="flex flex-col gap-2 sm:min-h-7 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+    <div role="region" aria-label="Post-quantum cryptography advisory" className="pointer-events-auto bg-confirmed">
+      <div
+        className={`${inner} pb-2 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-[max(0.5rem,env(safe-area-inset-top))] sm:pl-[max(1.25rem,env(safe-area-inset-left))] sm:pr-[max(1.25rem,env(safe-area-inset-right))]`}
+      >
+        <div className="flex flex-col gap-2 sm:min-h-8 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
           <div className="flex min-w-0 flex-1 items-start gap-2 sm:items-center sm:gap-2.5">
-            <span className="mt-[3px] inline-flex shrink-0 items-center gap-1.5 sm:mt-0">
-              <span className="size-[6px] rounded-full bg-reported" aria-hidden />
-              <span className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-reported">PQC Advisory</span>
+            <span className="mt-[2px] inline-flex shrink-0 items-center gap-1.5 sm:mt-0 rounded-full bg-space px-2 py-0.5">
+              <span className="size-[7px] rounded-full bg-confirmed animate-pulse motion-reduce:animate-none" aria-hidden />
+              <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-confirmed">NSA Advisory</span>
             </span>
-            <span className="hidden h-3 w-px shrink-0 bg-white/[0.1] sm:block" aria-hidden />
-            <p className="min-w-0 flex-1 text-[12.5px] leading-snug text-ink-2 sm:truncate">
-              <span className="sm:hidden">NSA and AI labs urge migrating off RSA and ECC.</span>
-              <span className="hidden sm:inline">NSA, NIST and frontier AI labs urge faster migration off RSA and 256-bit ECC.</span>
+            <p className="min-w-0 flex-1 text-[13px] leading-snug sm:truncate text-space/80">
+              <span className="sm:hidden">
+                <strong className="font-semibold text-space">Move to post-quantum crypto now.</strong>
+              </span>
+              <span className="hidden sm:inline">
+                <strong className="font-semibold text-space">Move to post-quantum crypto now.</strong> NSA flags 256-bit elliptic curves after AI labs disclosed
+                new findings.
+              </span>
             </p>
             <button
               type="button"
               onClick={handleDismiss}
-              aria-label="Dismiss post-quantum advisory banner"
-              className="press -mr-1 -mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full text-ink-4 transition-colors hover:bg-white/[0.06] hover:text-ink sm:hidden"
+              aria-label="Dismiss post-quantum advisory"
+              className="press -mr-1 -mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full transition-colors sm:hidden text-space/70 hover:bg-space/10 hover:text-space"
             >
               <X className="size-3.5" aria-hidden />
             </button>
@@ -160,10 +166,10 @@ export function PqcBanner() {
             <button
               type="button"
               onClick={() => void handleCopy()}
-              className="press inline-flex h-7 items-center gap-1.5 rounded-full bg-ink px-3 text-[12px] font-medium text-space transition-opacity hover:opacity-90 sm:order-2"
+              className="press inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-semibold transition-opacity hover:opacity-90 sm:order-2 bg-space text-ink"
             >
-              {copied ? <Check className="size-3.5" aria-hidden /> : <Copy className="size-3.5" aria-hidden />}
-              <span>{copied ? "Copied" : "Copy migration prompt"}</span>
+              {copied ? <Check className="size-3.5" weight="bold" aria-hidden /> : <Copy className="size-3.5" weight="bold" aria-hidden />}
+              <span>{copied ? "Copied" : "Copy audit prompt"}</span>
             </button>
 
             <button
@@ -171,7 +177,7 @@ export function PqcBanner() {
               aria-expanded={previewOpen}
               aria-controls={previewId}
               onClick={togglePreview}
-              className="press inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-[12px] text-ink-3 transition-colors hover:bg-white/[0.05] hover:text-ink sm:order-1"
+              className="press inline-flex h-8 items-center gap-1 rounded-full px-2.5 text-[12px] transition-colors sm:order-1 text-space/75 hover:bg-space/10 hover:text-space"
             >
               <span>{previewOpen ? "Hide" : "Preview"}</span>
               {previewOpen ? <CaretUp className="size-3.5" aria-hidden /> : <CaretDown className="size-3.5" aria-hidden />}
@@ -180,8 +186,8 @@ export function PqcBanner() {
             <button
               type="button"
               onClick={handleDismiss}
-              aria-label="Dismiss post-quantum advisory banner"
-              className="press hidden size-7 items-center justify-center rounded-full text-ink-4 transition-colors hover:bg-white/[0.06] hover:text-ink sm:order-3 sm:inline-flex"
+              aria-label="Dismiss post-quantum advisory"
+              className="press hidden size-7 items-center justify-center rounded-full transition-colors sm:order-3 sm:inline-flex text-space/70 hover:bg-space/10 hover:text-space"
             >
               <X className="size-3.5" aria-hidden />
             </button>
@@ -189,12 +195,11 @@ export function PqcBanner() {
         </div>
 
         {previewOpen ? (
-          <div
-            id={previewId}
-            className="mt-2.5 rounded-[16px] bg-white/[0.028] p-3.5 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.06),inset_0_1px_0_rgb(255_255_255/0.05)]"
-          >
+          <div id={previewId} className="mt-2.5 rounded-[16px] bg-space/90 p-3.5 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)]">
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-ink-4">Local PQC audit prompt (read-only until you confirm)</p>
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-ink-4">
+                Paste into Claude Code, Codex or Cursor. Uses Valyu free credits.
+              </p>
               <button
                 type="button"
                 onClick={() => void handleCopy()}
