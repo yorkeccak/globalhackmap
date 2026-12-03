@@ -133,22 +133,22 @@ export function PqcBanner({ inner = "" }: { inner?: string }) {
   };
 
   return (
-    <div role="region" aria-label="Post-quantum cryptography advisory" className="pointer-events-auto bg-confirmed">
+    <div role="region" aria-label="Post-quantum cryptography advisory" className="pointer-events-auto border-b border-confirmed/40 bg-[#2a0c0a]">
       <div
         className={`${inner} pb-2 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-[max(0.5rem,env(safe-area-inset-top))] sm:pl-[max(1.25rem,env(safe-area-inset-left))] sm:pr-[max(1.25rem,env(safe-area-inset-right))]`}
       >
         <div className="flex flex-col gap-2 sm:min-h-8 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
           <div className="flex min-w-0 flex-1 items-start gap-2 sm:items-center sm:gap-2.5">
-            <span className="mt-[2px] inline-flex shrink-0 items-center gap-1.5 sm:mt-0 rounded-full bg-space px-2 py-0.5">
+            <span className="mt-[2px] inline-flex shrink-0 items-center gap-1.5 sm:mt-0">
               <span className="size-[7px] rounded-full bg-confirmed animate-pulse motion-reduce:animate-none" aria-hidden />
               <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-confirmed">NSA Advisory</span>
             </span>
-            <p className="min-w-0 flex-1 text-[13px] leading-snug sm:truncate text-space/80">
+            <p className="min-w-0 flex-1 text-[13px] leading-snug sm:truncate text-ink-2">
               <span className="sm:hidden">
-                <strong className="font-semibold text-space">Move to post-quantum crypto now.</strong>
+                <strong className="font-semibold text-ink">Move to post-quantum crypto now.</strong>
               </span>
               <span className="hidden sm:inline">
-                <strong className="font-semibold text-space">Move to post-quantum crypto now.</strong> NSA flags 256-bit elliptic curves after AI labs disclosed
+                <strong className="font-semibold text-ink">Move to post-quantum crypto now.</strong> NSA flags 256-bit elliptic curves after AI labs disclosed
                 new findings.
               </span>
             </p>
@@ -156,7 +156,7 @@ export function PqcBanner({ inner = "" }: { inner?: string }) {
               type="button"
               onClick={handleDismiss}
               aria-label="Dismiss post-quantum advisory"
-              className="press -mr-1 -mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full transition-colors sm:hidden text-space/70 hover:bg-space/10 hover:text-space"
+              className="press -mr-1 -mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full transition-colors sm:hidden text-ink-4 hover:bg-white/[0.06] hover:text-ink"
             >
               <X className="size-3.5" aria-hidden />
             </button>
@@ -166,7 +166,7 @@ export function PqcBanner({ inner = "" }: { inner?: string }) {
             <button
               type="button"
               onClick={() => void handleCopy()}
-              className="press inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-semibold transition-opacity hover:opacity-90 sm:order-2 bg-space text-ink"
+              className="press inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-semibold transition-opacity hover:opacity-90 sm:order-2 bg-confirmed text-space"
             >
               {copied ? <Check className="size-3.5" weight="bold" aria-hidden /> : <Copy className="size-3.5" weight="bold" aria-hidden />}
               <span>{copied ? "Copied" : "Copy audit prompt"}</span>
@@ -177,7 +177,7 @@ export function PqcBanner({ inner = "" }: { inner?: string }) {
               aria-expanded={previewOpen}
               aria-controls={previewId}
               onClick={togglePreview}
-              className="press inline-flex h-8 items-center gap-1 rounded-full px-2.5 text-[12px] transition-colors sm:order-1 text-space/75 hover:bg-space/10 hover:text-space"
+              className="press inline-flex h-8 items-center gap-1 rounded-full px-2.5 text-[12px] transition-colors sm:order-1 text-ink-3 hover:bg-white/[0.06] hover:text-ink"
             >
               <span>{previewOpen ? "Hide" : "Preview"}</span>
               {previewOpen ? <CaretUp className="size-3.5" aria-hidden /> : <CaretDown className="size-3.5" aria-hidden />}
@@ -187,7 +187,7 @@ export function PqcBanner({ inner = "" }: { inner?: string }) {
               type="button"
               onClick={handleDismiss}
               aria-label="Dismiss post-quantum advisory"
-              className="press hidden size-7 items-center justify-center rounded-full transition-colors sm:order-3 sm:inline-flex text-space/70 hover:bg-space/10 hover:text-space"
+              className="press hidden size-7 items-center justify-center rounded-full transition-colors sm:order-3 sm:inline-flex text-ink-4 hover:bg-white/[0.06] hover:text-ink"
             >
               <X className="size-3.5" aria-hidden />
             </button>
