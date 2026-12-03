@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { PqcBanner } from "@/components/hud/pqc-banner";
 import { TopBar } from "@/components/hud/top-bar";
 import { ValyuMark } from "@/components/icons/agents";
 import { EYEBROW } from "@/components/pages/styles";
@@ -29,6 +30,7 @@ export function PageFrame({ children, bar = <TopBar /> }: { children: React.Reac
       >
         Skip to content
       </a>
+      <PqcBanner inner="mx-auto max-w-[1200px]" />
       <div className="mx-auto w-full max-w-[1200px]">{bar}</div>
       <main id="main" className="mx-auto w-full max-w-[1200px] flex-1 px-5 pb-24 sm:px-7">
         {children}
